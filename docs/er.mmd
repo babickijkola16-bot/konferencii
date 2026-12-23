@@ -1,0 +1,38 @@
+erDiagram
+  users ||--o{ applications : "подаёт"
+  rooms ||--o{ applications : "бронируется"
+  room_types ||--o{ rooms : "тип"
+  payment_methods ||--o{ applications : "оплата"
+  statuses ||--o{ applications : "статус"
+  applications ||--o| reviews : "отзыв"
+  users { int id PK
+    varchar login UK
+    varchar password_hash
+    varchar full_name
+    char phone
+    varchar email
+    enum role
+    timestamp created_at }
+  room_types { tinyint id PK
+    varchar name UK }
+  rooms { int id PK
+    tinyint type_id FK
+    varchar name UK
+    smallint capacity
+    varchar image }
+  payment_methods { tinyint id PK
+    varchar name UK }
+  statuses { tinyint id PK
+    varchar name UK }
+  applications { int id PK
+    int user_id FK
+    int room_id FK
+    tinyint payment_id FK
+    tinyint status_id FK
+    datetime start_at
+    timestamp created_at }
+  reviews { int id PK
+    int application_id FK, UK
+    tinyint rating
+    varchar comment
+    timestamp created_at }
